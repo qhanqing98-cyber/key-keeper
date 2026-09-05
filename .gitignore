@@ -1,0 +1,9 @@
+vault.dat
+vault.dat.tmp
+
+# Python 运行产物
+__pycache__/
+*.pyc
+
+# WorkBuddy 项目数据（记忆、测试脚本）
+.workbuddy/
