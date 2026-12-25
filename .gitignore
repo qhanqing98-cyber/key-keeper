@@ -5,5 +5,8 @@ vault.dat.tmp
 __pycache__/
 *.pyc
 
+# 项目内虚拟环境
+.venv/
+
 # WorkBuddy 项目数据（记忆、测试脚本）
 .workbuddy/
