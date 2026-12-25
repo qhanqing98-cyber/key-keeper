@@ -2,13 +2,17 @@
 setlocal
 set "PYTHONW=%~dp0.venv\Scripts\pythonw.exe"
 
-if not exist "%PYTHONW%" (
-    echo [KeyKeeper] æ²¡æ‰¾åˆ°é¡¹ç›®è™šæ‹Ÿç¯å¢ƒ .venv
-    echo è¯·å…ˆåœ¨é¡¹ç›®ç›®å½•æ‰§è¡Œï¼š
-    echo     python -m venv .venv
-    echo     .venv\Scripts\pip install customtkinter cryptography
-    pause
-    exit /b 1
-)
+if not exist "%PYTHONW%" goto noenv
 
 start "" "%PYTHONW%" "%~dp0keykeeper.py"
+exit /b 0
+
+:noenv
+echo.
+echo  [KeyKeeper] Î´ÕÒµ½ÏîÄ¿ĞéÄâ»·¾³ .venv
+echo.
+echo  ÇëÏÈÔÚÏîÄ¿Ä¿Â¼ÏÂÖ´ĞĞ£º
+echo      python -m venv .venv
+echo      .venv\Scripts\pip install customtkinter cryptography
+echo.
+pause
