@@ -51,20 +51,35 @@ python -m venv .venv
 ## 项目结构
 
 ```
-keykeeper.py        全部逻辑：加密层 / 数据层 / Markdown 渲染 / 界面
-启动密码保管箱.bat  双击启动（走 .venv）
-vault.dat           加密数据库（不在 Git 中）
-README.md
+keykeeper.py          入口，只有几行：from kk.app import main
+启动密码保管箱.bat    双击启动（使用项目内 .venv）
+vault.dat             加密数据库（不在 Git 中）
+kk/
+  config.py           常量：数据路径、PBKDF2 迭代次数、数据版本
+  storage.py          数据结构 + 旧版本兼容（normalize）
+  crypto.py           加解密与落盘（PBKDF2 / Fernet / 原子写入）
+  theme.py            配色、字体、按钮样式
+  mdview.py           Markdown → tkinter 文本样式
+  dialogs.py          弹窗（账号表单、通用确认框，回调式）
+  pages/
+    login.py          登录页
+    accounts.py       账号页
+    docs.py           文档库 + 文档编辑器
+  app.py              主窗口组装 + main()
 ```
 
-代码内部分层：
+分层规则：下层不引用上层，界面文件不写业务逻辑，加解密不碰界面。
 
-| 区块 | 作用 |
-| --- | --- |
-| 加密层 | `derive_key` / `create_vault` / `load_vault` / `save_vault`，与界面无关 |
-| 数据层 | `normalize()` 统一结构，兼容旧版数据 |
-| Markdown | `render_markdown()` 用 tkinter Text 的 tag 渲染，无第三方依赖 |
-| 界面 | `LoginView` / `MainView` / `AccountsPage` / `DocsPage` / `DocEditor` |
+| 层 | 文件 | 职责 |
+| --- | --- | --- |
+| 常量 | `kk/config.py` | 数据文件位置、加密参数、数据版本 |
+| 数据 | `kk/storage.py` | `normalize()` 统一结构、兼容 v1 数据 |
+| 加密 | `kk/crypto.py` | `derive_key` / `create_vault` / `load_vault` / `save_vault` |
+| 外观 | `kk/theme.py` | 颜色、字体、按钮样式 |
+| 渲染 | `kk/mdview.py` | `render_markdown()` 用 tkinter Text 的 tag 渲染，无第三方依赖 |
+| 弹窗 | `kk/dialogs.py` | 弹窗用回调返回结果，不开嵌套事件循环，不阻塞主循环 |
+| 页面 | `kk/pages/*` | 登录页、账号页、文档页 |
+| 组装 | `kk/app.py` | `MainView` / `KeyKeeperApp` / `main()` |
 
 ## ⚠️ 注意
 
